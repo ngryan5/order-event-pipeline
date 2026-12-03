@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "typecheck": "tsc --noEmit",
+  "publish:order": "tsx src/publisher/publish.ts",
+  "build:lambda": "esbuild src/consumer/handler.ts --bundle --platform=node --target=node22 --outfile=dist/index.js",
+  "zip": "powershell -NoProfile Compress-Archive -Path dist/index.js -DestinationPath function.zip -Force",
+  "deploy": "npm run build:lambda && npm run zip && aws lambda update-function-code --function-name order-consumer --zip-file fileb://function.zip",
+  "test": "jest"
   },
   "keywords": [],
   "author": "",
