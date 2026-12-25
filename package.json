@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-  "typecheck": "tsc --noEmit",
-  "publish:order": "tsx src/publisher/publish.ts",
-  "build:lambda": "esbuild src/consumer/handler.ts --bundle --platform=node --target=node22 --outfile=dist/index.js",
-  "zip": "powershell -NoProfile Compress-Archive -Path dist/index.js -DestinationPath function.zip -Force",
-  "deploy": "npm run build:lambda && npm run zip && aws lambda update-function-code --function-name order-consumer --zip-file fileb://function.zip",
-  "test": "jest"
+    "typecheck": "tsc --noEmit",
+    "publish:order": "tsx src/publisher/publish.ts",
+    "build:lambda": "esbuild src/consumer/handler.ts --bundle --platform=node --target=node22 --outfile=dist/index.js",
+    "zip": "powershell -NoProfile Compress-Archive -Path dist/index.js -DestinationPath function.zip -Force",
+    "deploy": "npm run build:lambda && npm run zip && aws lambda update-function-code --function-name order-consumer --zip-file fileb://function.zip",
+    "test": "jest"
   },
   "keywords": [],
   "author": "",
@@ -25,6 +25,6 @@
     "jest": "^30.5.2",
     "ts-jest": "^29.4.15",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^6.0.3"
   }
 }
